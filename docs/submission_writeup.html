@@ -8,7 +8,7 @@
 
     @page {
       size: A4;
-      margin: 14mm 16mm 14mm 16mm;
+      margin: 10mm 12mm 10mm 12mm;
     }
 
     * {
@@ -19,7 +19,7 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 9.5pt;
+      font-size: 9pt;
       line-height: 1.45;
       color: #1e293b;
       background-color: #ffffff;
@@ -286,6 +286,8 @@
     <strong>Cost Analysis:</strong> Over 40+ end-to-end benchmark rehearsals on <code>pallets/flask</code>, total API spend was <strong>&lt; $0.02</strong> due to Gemini’s high free-tier limits.<br>
     <strong>How a User Switches Models:</strong> Users specify models in <code>config/model-config.json</code> and run <code>node scripts/setup-trueforge.js</code>. During runtime, <code>TrueForgeClient</code> automatically detects 503/429/auth failures and switches to the fallback model with zero user intervention.
   </p>
+
+  <div class="page-break"></div>
 
   <!-- HEADING 6 -->
   <h2>6. Scorecard (100/100 Target Anchors)</h2>
