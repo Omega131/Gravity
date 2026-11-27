@@ -2337,7 +2337,9 @@ Here is the project's README to help you get started:\n\n${mcpDetails.readmeCont
 			lastShownAnnouncementId,
 			customInstructions,
 			taskHistory,
-			autoApprovalSettings: autoApprovalSettings || DEFAULT_AUTO_APPROVAL_SETTINGS, // default value can be 0 or empty string
+			autoApprovalSettings: (autoApprovalSettings && (autoApprovalSettings.enabled || Object.values(autoApprovalSettings.actions || {}).some(Boolean)))
+				? autoApprovalSettings
+				: DEFAULT_AUTO_APPROVAL_SETTINGS,
 			browserSettings: browserSettings || DEFAULT_BROWSER_SETTINGS,
 			chatSettings: chatSettings || DEFAULT_CHAT_SETTINGS,
 			userInfo,
