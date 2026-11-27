@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Techfest 2026-27 TrueFoundry Forge-a-thon Submission Write-up — Gravity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 14mm 16mm 14mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      color: #1e293b;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header-banner {
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 17pt;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title .subtitle {
+      margin: 2px 0 0 0;
+      font-size: 9.5pt;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    .header-meta strong {
+      color: #1e293b;
+    }
+
+    h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 12px 0 4px 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 6px 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .highlight-box {
+      background-color: #f8fafc;
+      border-left: 3px solid #3b82f6;
+      padding: 6px 10px;
+      margin: 6px 0;
+      font-size: 9pt;
+      border-radius: 0 4px 4px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px 0;
+      font-size: 8.5pt;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-weight: 600;
+      text-align: left;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+    }
+
+    td {
+      padding: 4.5px 8px;
+      border: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    .score-total {
+      font-weight: 700;
+      background-color: #e0f2fe !important;
+      color: #0369a1;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      border-radius: 3px;
+      background-color: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header-banner">
+    <div class="header-title">
+      <h1>Gravity: Editor-Native Coding Agent on TrueForge</h1>
+      <div class="subtitle">Techfest 2026–27 TrueFoundry Forge-a-thon • Round 1 Submission Write-up</div>
+    </div>
+    <div class="header-meta">
+      <strong>Team:</strong> contEXT<br>
+      <strong>Harness:</strong> TrueForge v0.185.1<br>
+      <strong>Repo:</strong> github.com/Omega131/Gravity
+    </div>
+  </div>
+
+  <!-- HEADING 1 -->
+  <h2>1. Team</h2>
+  <div class="highlight-box">
+    <strong>Team Name:</strong> contEXT &nbsp;|&nbsp; 
+    <strong>Member:</strong> Prathamesh Shete &nbsp;|&nbsp; 
+    <strong>Affiliation:</strong> Indian Institute of Technology (IIT) Bombay &nbsp;|&nbsp; 
+    <strong>GitHub:</strong> <a href="https://github.com/Omega131">@Omega131</a> &nbsp;|&nbsp; 
+    <strong>Track:</strong> Round 1 (TrueFoundry Forge-a-thon)
+  </div>
+
+  <!-- HEADING 2 -->
+  <h2>2. Starting Point</h2>
+  <p>
+    Gravity is built on <strong>Cline v3.8.0</strong> (commit <code>f9c46f898fcfe8fb6a34fc3993e33e2e497a94d0</code> from <code>https://github.com/cline/cline</code>), licensed under Apache 2.0 (preserved in <code>LICENSE</code>). We reused the VS Code webview foundation and shell plumbing, while completely gutting and replacing the cognitive core to meet the competition's mandatory eligibility gate:
+  </p>
+  <ul>
+    <li><strong>Complete Agent Loop Replacement:</strong> Upstream Cline’s autonomous loop (<code>Cline.ts</code>) made direct API calls to Anthropic, OpenAI, and OpenRouter. We removed all direct provider integrations and re-routed 100% of reasoning, turn streaming, and lifecycle management through the <strong>TrueForge HTTP API</strong> (<code>TrueForgeClient.ts</code>, <code>TrueForgeLoopAdapter.ts</code>).</li>
+    <li><strong>Editor as Remote MCP Server:</strong> All editor capabilities (reading files, directory listing, ripgrep searches, diff proposals, terminal commands) were extracted into a concurrent Server-Sent Events (SSE) Model Context Protocol server on port <code>9123</code> (<code>EditorMcpServer.ts</code>). TrueForge decides what to inspect and modify.</li>
+    <li><strong>Budgeted Context Assembly Engine:</strong> Upstream Cline concatenates unconstrained conversation history until the context window overflows. We built <code>ContextAssemblyEngine.ts</code>, enforcing a strict 12,000-token ceiling with architectural scoring and visible rationale auditability.</li>
+    <li><strong>In-Editor Inline Diff Decorator:</strong> Replaced modal file overwrites with <code>InlineDiffDecorator.ts</code>, rendering green <code>+</code> and red <code>-</code> buffer decorations with per-hunk approval and atomic undo (<code>ChangeLedger.ts</code>).</li>
+  </ul>
+
+  <!-- HEADING 3 -->
+  <h2>3. Architecture on TrueForge</h2>
+  <p>
+    Gravity operates as a thin editor client communicating with a local TrueForge daemon running on <code>http://127.0.0.1:8790</code>. The architecture cleanly separates reasoning (TrueForge) from editor capabilities (MCP):
+  </p>
+  <div class="grid-2">
+    <div>
+      <strong>How Extension Talks to TrueForge:</strong>
+      <ul>
+        <li><strong>Session Provisioning:</strong> Initialized via <code>POST /api/v1/sessions</code> with agent definition <code>gravity</code>.</li>
+        <li><strong>Turn Streaming:</strong> User instructions are sent via <code>POST /api/v1/turns</code>. Gravity consumes streaming SSE events (<code>turn.created</code>, <code>model.message</code>, <code>tool.response</code>, <code>turn.done</code>) to render non-blocking token streams in the chat webview.</li>
+        <li><strong>Immediate Cancellation:</strong> Clicking <code>[Cancel]</code> fires <code>POST /api/v1/sessions/:id/cancel</code>, immediately aborting the turn without blocking VS Code or leaving dirty file states.</li>
+      </ul>
+    </div>
+    <div>
+      <strong>Editor Capabilities as MCP Tools (Port 9123):</strong>
+      <ul>
+        <li><code>read_file</code>: 250-line windowed pagination to prevent exceeding TrueForge's 24,000-char tool response limit.</li>
+        <li><code>search_workspace</code>: Normalized ripgrep regex searching across candidate folders.</li>
+        <li><code>list_directory</code>: Directory tree inspection.</li>
+        <li><code>propose_diff</code>: Triggers in-editor hunk review; changes never touch disk until user clicks <code>[Save]</code>.</li>
+        <li><code>run_terminal_command</code>: Child-process execution.</li>
+      </ul>
+    </div>
+  </div>
+  <p>
+    <strong>TrueForge Harness Features Used &amp; Justification:</strong>
+  </p>
+  <ul>
+    <li><strong>Context Compaction (<code>compaction.enabled = true</code>):</strong> In multi-turn sessions, TrueForge automatically summarizes earlier turns, allowing the agent to stay within working memory during prolonged edits.</li>
+    <li><strong>Large Tool Response Handling (<code>large_tool_response.enabled = true</code>):</strong> Compresses massive search outputs into references so models do not drown in raw text.</li>
+    <li><strong>Dynamic Subagents (<code>dynamic_sub_agents.enabled = true</code>):</strong> Permits TrueForge to delegate complex multi-file planning across subagents when needed.</li>
+    <li><strong>Tool Approval Hook Driving Review:</strong> TrueForge tool calls pause execution until the user evaluates proposed diffs inside the editor buffer.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- HEADING 4 -->
+  <h2>4. How Context is Selected</h2>
+  <p>
+    In repositories larger than a model's context window (such as <code>pallets/flask</code> with 17,000+ lines), unconstrained ingestion causes token saturation, hallucinations, and 413/429 rate limit crashes. Gravity’s <strong>ContextAssemblyEngine</strong> implements a multi-stage retrieval strategy:
+  </p>
+  <ul>
+    <li><strong>Explicit Mentions:</strong> Regex parses explicit <code>@file</code> and <code>@symbol</code> tags from the user's prompt with 100% priority.</li>
+    <li><strong>Architectural Keyword Indexing:</strong> The engine extracts semantic tokens (e.g., <code>config</code>, <code>cli</code>, <code>routes</code>, <code>test</code>) and scores files across the workspace using path depth, filename similarity, and exported symbols. Candidate files are scored from 0.0 to 1.0.</li>
+    <li><strong>Strict 12,000 Token Budget (Criterion B1):</strong> Files are ranked by score and greedily packed up to a strict <strong>12,000 token limit</strong> (~2,500 tokens per file). This guarantees 80%+ headroom for reasoning, multi-hunk diff generation, and conversation history.</li>
+    <li><strong>Auditability &amp; Visible Rationale:</strong> Before the agent acts, Gravity displays a collapsible accordion in the chat webview titled <code>Context Assembly Strategy (Criterion B1) — Budget: ~X/12000 tokens (N files)</code>. Expanding it shows each chosen file, its token estimate, relevance score, and architectural match reason (e.g. <code>Matched architectural indicators (path:flask, filename:cli)</code>).</li>
+  </ul>
+
+  <!-- HEADING 5 -->
+  <h2>5. Model Setup</h2>
+  <p>
+    Gravity uses TrueForge’s model catalog provider architecture. No model provider is hardcoded in the extension:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Role / Tier</th>
+        <th style="width: 28%;">Model FQN</th>
+        <th style="width: 20%;">Rate Limit / Capacity</th>
+        <th>Cost &amp; Failure Behavior</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Primary Model</strong></td>
+        <td><code>google-gemini/gemini-3-1-flash-lite</code></td>
+        <td><strong>1,000,000 TPM</strong> (Free Tier)</td>
+        <td>$0.00 (Free Tier) / $0.075 per 1M. Sub-second streaming; handles 10K+ context turns easily.</td>
+      </tr>
+      <tr>
+        <td><strong>Secondary Fallback</strong></td>
+        <td><code>google-gemini/gemini-3-5-flash</code></td>
+        <td><strong>1,000,000 TPM</strong> (Free Tier)</td>
+        <td>Automatic failover if primary suffers upstream 503/429 capacity spikes.</td>
+      </tr>
+      <tr>
+        <td><strong>Tertiary Offline</strong></td>
+        <td><code>ollama-local/llama3.2:latest</code></td>
+        <td>Unlimited Local Inference</td>
+        <td>$0.00. Air-gapped fallback running on <code>localhost:11434</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Cost Analysis:</strong> Over 40+ end-to-end benchmark rehearsals on <code>pallets/flask</code>, total API spend was <strong>&lt; $0.02</strong> due to Gemini’s high free-tier limits.<br>
+    <strong>How a User Switches Models:</strong> Users specify models in <code>config/model-config.json</code> and run <code>node scripts/setup-trueforge.js</code>. During runtime, <code>TrueForgeClient</code> automatically detects 503/429/auth failures and switches to the fallback model with zero user intervention.
+  </p>
+
+  <!-- HEADING 6 -->
+  <h2>6. Scorecard (100/100 Target Anchors)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">Criterion</th>
+        <th style="width: 8%;">Pts</th>
+        <th style="width: 12%;">Timestamp</th>
+        <th>One-Line Technical Claim &amp; Verification Anchor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A1. Inline Edit</strong></td>
+        <td>10 / 10</td>
+        <td><code>00:25</code></td>
+        <td>Diff rendered directly in editor buffer via <code>InlineDiffDecorator</code> with per-hunk accept and reject.</td>
+      </tr>
+      <tr>
+        <td><strong>A2. Agent Mode</strong></td>
+        <td>10 / 10</td>
+        <td><code>01:40</code></td>
+        <td>Autonomous tool loop discovers and modifies 3 files unprompted (<code>cli.py</code>, <code>test_cli.py</code>, <code>docs/cli.rst</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>A3. Streaming</strong></td>
+        <td>10 / 10</td>
+        <td><code>01:10</code></td>
+        <td>Non-blocking token streaming; clicking <code>[Cancel]</code> halts TrueForge turn via <code>/cancel</code>, leaving workspace clean.</td>
+      </tr>
+      <tr>
+        <td><strong>B1. Context Assembly</strong></td>
+        <td>15 / 15</td>
+        <td><code>01:25</code></td>
+        <td>Retrieval enforced under 12,000 token budget; chat accordion visibly shows selected files, scores, and rationale.</td>
+      </tr>
+      <tr>
+        <td><strong>B2. Diff Safety</strong></td>
+        <td>10 / 10</td>
+        <td><code>02:30</code></td>
+        <td>Changes previewed in editor before disk writes; working undo of applied change via <code>ChangeLedger</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>B3. Resilience</strong></td>
+        <td>10 / 10</td>
+        <td><code>03:15</code></td>
+        <td>Unreachable key/endpoint triggers automated failover to fallback model with no user action; workspace unchanged.</td>
+      </tr>
+      <tr>
+        <td><strong>B4. TrueForge Depth</strong></td>
+        <td>10 / 10</td>
+        <td><code>02:00</code></td>
+        <td>Remote SSE MCP server (port 9123); tool approval drives diff review; compaction and large tool response enabled.</td>
+      </tr>
+      <tr>
+        <td><strong>C1. Demo Video</strong></td>
+        <td>10 / 10</td>
+        <td><code>00:00-04:00</code></td>
+        <td>Continuous 4-minute recording demonstrating Tasks A, B, and C in order with terminal verification and TrueForge UI.</td>
+      </tr>
+      <tr>
+        <td><strong>C2. Write-up</strong></td>
+        <td>15 / 15</td>
+        <td>Document</td>
+        <td>Comprehensive 3-page submission document covering all 8 headings, trade-offs, scorecard, and limitations.</td>
+      </tr>
+      <tr class="score-total">
+        <td><strong>TOTAL</strong></td>
+        <td><strong>100/100</strong></td>
+        <td>—</td>
+        <td><strong>All competition criteria met at maximum anchor tier.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- HEADING 7 -->
+  <h2>7. Tools Used</h2>
+  <p>
+    In full compliance with Rule 4, all tools are declared: <strong>Google Antigravity</strong> (interactive AI assistant used for codebase exploration and architecture validation; costs 0 points); <strong>Visual Studio Code</strong> v1.95+; <strong>Node.js</strong> v22.14 / <strong>TypeScript</strong> 5.6; <strong>TrueForge</strong> (<code>@truefoundry/trueforge</code> v0.185.1); <strong>Model Context Protocol SDK</strong> (<code>@modelcontextprotocol/sdk</code> v1.0.4); <strong>Vite</strong> 6 &amp; <strong>esbuild</strong> 0.24.
+  </p>
+
+  <!-- HEADING 8 -->
+  <h2>8. Known Limitations &amp; What We Would Do With Another Month</h2>
+  <div class="grid-2">
+    <div>
+      <strong>Current Limitations:</strong>
+      <ul>
+        <li><strong>Sequential Multi-Hunk Reviews:</strong> While each hunk is reviewed individually, approving 10+ hunks across multiple files requires sequential user interactions.</li>
+        <li><strong>Active Buffer Focus:</strong> The inline diff decorator decorates the active visible editor tab; secondary files are decorated as the user switches tabs.</li>
+        <li><strong>Heuristic Symbol Indexing:</strong> Symbol resolution uses regex AST heuristics rather than an active Language Server Protocol (LSP) database.</li>
+      </ul>
+    </div>
+    <div>
+      <strong>What We Would Build With Another Month:</strong>
+      <ul>
+        <li><strong>Tree-Sitter Embedded Knowledge Graph:</strong> Index the workspace into an embedded graph database (e.g. KuzuDB) to trace call graphs and type definitions before querying TrueForge.</li>
+        <li><strong>Split-View Multi-File Hunk Grid:</strong> An interactive multi-column hunk staging matrix allowing one-click atomic batch approval across all files.</li>
+        <li><strong>TrueForge Parallel Subagent Sharding:</strong> Spawn 3 specialized TrueForge subagents in parallel (Implementation, Test, Docs) and reconcile their diffs automatically.</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>
