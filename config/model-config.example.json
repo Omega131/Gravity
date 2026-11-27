@@ -1,0 +1,61 @@
+{
+  "trueforge_url": "http://localhost:8790",
+  "providers": [
+    {
+      "name": "google-gemini",
+      "type": "google-gemini",
+      "api_keys": [
+        "YOUR_PRIMARY_GEMINI_KEY",
+        "YOUR_SECONDARY_GEMINI_KEY",
+        "YOUR_TERTIARY_GEMINI_KEY"
+      ],
+      "api_key": "YOUR_PRIMARY_GEMINI_KEY",
+      "models": [
+        {
+          "name": "gemini-3.1-flash-lite",
+          "display_name": "Gemini 3.1 Flash-Lite (Primary - 1M TPM)"
+        },
+        {
+          "name": "gemini-3.5-flash",
+          "display_name": "Gemini 3.5 Flash (Backup - 1M TPM)"
+        }
+      ]
+    },
+    {
+      "name": "groq",
+      "type": "custom",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key": "YOUR_GROQ_API_KEY_HERE",
+      "models": [
+        {
+          "name": "qwen/qwen3.8-27b",
+          "display_name": "Qwen 3.8 27B on Groq"
+        }
+      ]
+    },
+    {
+      "name": "ollama-local",
+      "type": "custom",
+      "base_url": "http://localhost:11434/v1",
+      "models": [
+        {
+          "name": "llama3.2",
+          "display_name": "Ollama Local (Offline Fallback)"
+        }
+      ]
+    }
+  ],
+  "agent": {
+    "name": "gravity",
+    "description": "Gravity Coding Agent for VS Code",
+    "primary_model": {
+      "provider": "google-gemini",
+      "name": "gemini-3.1-flash-lite"
+    },
+    "fallback_model": {
+      "provider": "google-gemini",
+      "name": "gemini-3.5-flash"
+    }
+  }
+}
+
